@@ -1,0 +1,57 @@
+name: build-windows
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+env:
+  BUILD_TYPE: Debug
+  VERBOSE: 1
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: set BUILD_TYPE to RelWithDebInfo
+      shell: bash
+      run: echo BUILD_TYPE=RelWithDebInfo >> $GITHUB_ENV
+      if: github.ref_type == 'tag'
+      
+    - name: Add MSBuild to PATH
+      uses: microsoft/setup-msbuild@v3
+
+    - name: setup
+      run: python ./manage.py ci-desktop setup
+
+    - name: tree
+      run: python ./manage.py ci-desktop tree
+
+    - name: configure
+      run: python ./manage.py ci-desktop configure
+
+    - name: make
+      run: python ./manage.py ci-desktop make
+
+    - name: test
+      run: python ./manage.py ci-desktop test
+
+    - name: codesign
+      run: python ./manage.py ci-desktop codesign
+
+    - name: install
+      run: python ./manage.py ci-desktop install
+
+    - name: bundle
+      shell: bash
+      run: python3 ./manage.py ci-desktop bundle | grep "^ARTIFACT=" >> $GITHUB_ENV
+
+    - name: upload artifact
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{env.ARTIFACT}}
+        path: artifacts/${{env.ARTIFACT}}
+        retention-days: ${{ env.BUILD_TYPE == 'RelWithDebInfo' && 90 || 5 }}

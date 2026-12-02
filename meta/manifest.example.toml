@@ -1,0 +1,16 @@
+# copy this file to manifest.local.toml then edit there
+
+# your own project(s)
+[projects.mod-something]
+type = "mod"
+depends_on = ["sdk"]
+ball_base = "https://github.com/ludolpif/ass-mod-something/releases/download"
+ball_version = "1.1.0"
+ball_pkgrev = 1
+repo_base = "https://github.com/ludolpif"
+repo_branch = "v1.1.0"
+
+# You may want to inject dependencies in existent projects
+[projects.desktop]
+depends_on = ["mod-something"]
+

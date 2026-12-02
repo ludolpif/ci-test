@@ -1,0 +1,5 @@
+/meta/manifest.local.toml
+/meta/version.h
+__pycache__
+*.swp
+*~

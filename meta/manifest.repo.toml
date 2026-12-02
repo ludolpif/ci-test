@@ -1,0 +1,13 @@
+# hardcoded:
+# ball_pattern="/v${VERSION}/ass-${PROJECT}-${VERSION}-${PKG_REV}-{OS_PRETTY}-${DEBUG_OR_RELEASE_OR_ANY}-{SOURCES_OR_PORTABLE_OR_INSTALLER}.zip"
+# repo_remotename="ass-${PROJECT}"
+
+[project_defaults]
+ball_base = "https://github.com/ass-org/ass/releases/download"
+repo_base = "https://github.com/ass-org"
+
+[projects.desktop]
+type = "app"
+ball_version = "0.5.0"
+ball_pkgrev = 1
+repo_branch = "v0.5.0"

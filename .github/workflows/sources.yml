@@ -1,0 +1,30 @@
+name: sources
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+    
+    - name: setup
+      run: python3 ./manage.py ci-desktop setup
+
+    - name: show tree
+      run: ls -lR ..
+
+    - name: bundle
+      run: python3 ./manage.py ci-desktop bundle --sources >> $GITHUB_ENV
+
+    - name: upload artifact
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{env.ARTIFACT}}
+        path: artifacts/${{env.ARTIFACT}}
+        retention-days: 90
