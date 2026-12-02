@@ -102,7 +102,7 @@ def do_setup(context) -> None:
     target = _get_target_project_name(context)
     ordered_projects = context.manifest.resolve_order(target, build_only=False)
 
-    logger.info(f"[ass] workspace setup for '{context.args.role}' role (target: {target})")
+    logger.info(f"[ass] workspace setup for '{context.options.role}' role (target: {target})")
     for proj in ordered_projects:
         proj_dir = context.workspace_dir / get_project_dirname(proj.name)
         if not proj_dir.is_dir():
@@ -110,7 +110,7 @@ def do_setup(context) -> None:
         else:
             logger.info(f"[ass] updating {proj_dir}")
 
-        if context.args.role == "contributor":
+        if context.options.role == "contributor":
             if not proj_dir.is_dir():
                 git_clone(context.workspace_dir, proj.repo_base, proj.name, proj.repo_branch)
             else:
